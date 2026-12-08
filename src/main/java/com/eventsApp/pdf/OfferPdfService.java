@@ -102,6 +102,10 @@ public class OfferPdfService {
         return pdf;
     }
 
+    public String pdfFileName(int offerId) {
+        return OfferPdfFileName.of(getOwnedOffer(offerId));
+    }
+
     public Optional<byte[]> loadSavedPdf(int offerId) {
         Offer offer = getOwnedOffer(offerId);
         return offerPdfStorageService.load(offer.getTenantId(), offerId);

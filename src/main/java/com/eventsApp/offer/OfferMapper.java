@@ -4,6 +4,7 @@ import com.eventsApp.offer.model.Offer;
 import com.eventsApp.offer.model.command.OfferUpdateCommand;
 import com.eventsApp.offer.model.dto.OfferDTO;
 import com.eventsApp.offer.model.command.OfferCreateCommand;
+import com.eventsApp.pdf.OfferPdfFileName;
 
 import java.util.Optional;
 
@@ -56,6 +57,7 @@ public class OfferMapper {
                 .description(offer.getDescription())
                 .decorationDescription(offer.getDecorationDescription())
                 .pdfGeneratedDate(offer.getPdfGeneratedDate())
+                .pdfFileName(OfferPdfFileName.of(offer))
                 .build();
     }
 

@@ -21,6 +21,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -38,6 +39,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -73,7 +75,7 @@ public class OfferController {
         byte[] pdf = offerPdfService.generateOfferPdf(id, overrides);
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_PDF)
-                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"oferta-" + id + ".pdf\"")
+                .header(HttpHeaders.CONTENT_DISPOSITION, disposition(ContentDisposition.inline(), id))
                 .body(pdf);
     }
 
@@ -83,8 +85,13 @@ public class OfferController {
                 .orElseThrow(() -> new EventApiException("PDF not generated yet for this offer", HttpStatus.NOT_FOUND));
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_PDF)
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"oferta-" + id + ".pdf\"")
+                .header(HttpHeaders.CONTENT_DISPOSITION, disposition(ContentDisposition.attachment(), id))
                 .body(pdf);
+    }
+
+    /** UTF-8 form of the header, because the client's name usually has Polish letters. */
+    private String disposition(ContentDisposition.Builder type, int offerId) {
+        return type.filename(offerPdfService.pdfFileName(offerId), StandardCharsets.UTF_8).build().toString();
     }
 
     @PostMapping("/{id}/send")

@@ -11,6 +11,7 @@ import com.eventsApp.offer.OfferRepository;
 import com.eventsApp.offer.OfferStatus;
 import com.eventsApp.offer.model.Offer;
 import com.eventsApp.offer.model.dto.OfferDTO;
+import com.eventsApp.pdf.OfferPdfFileName;
 import com.eventsApp.pdf.OfferPdfStorageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -58,7 +59,7 @@ public class OfferEmailService {
                 recipient,
                 "Oferta – " + tenant.getCompanyName(),
                 tenant.getEmailMessage(),
-                "oferta-" + offer.getId() + ".pdf",
+                OfferPdfFileName.of(offer),
                 pdf));
 
         // A corrected address is kept on the offer so the typo does not come back next time.

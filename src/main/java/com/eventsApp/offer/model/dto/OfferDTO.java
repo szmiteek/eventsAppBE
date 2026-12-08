@@ -45,4 +45,6 @@ public class OfferDTO {
     private String decorationDescription;
 
     private LocalDateTime pdfGeneratedDate;
+    /** Derived, not stored: the name the PDF is downloaded and e-mailed under. */
+    private String pdfFileName;
 }
