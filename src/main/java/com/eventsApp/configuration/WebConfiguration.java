@@ -13,10 +13,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @EnableSpringDataWebSupport
 public class WebConfiguration {
 
-    /**
-     * Only needed while the Angular dev server runs on a different port than the API.
-     * In production both are served from one origin behind the reverse proxy, so no CORS applies.
-     */
+
     @Bean
     @Profile("dev")
     public WebMvcConfigurer corsConfigurer() {
